@@ -58,7 +58,20 @@ Get contest winners:
       ->sort_by('place', 'ASC')
       ->find();
 
-### ORM Methods
+### ORM Query Params
+
+-------
+
+**where($column, $value)**
+
+*Add a "$column = $value" clause to the search query.*
+
+* @param  string $column
+* @param  string $value
+
+-------
+
+### ORM Action Methods
 
 -------
 
@@ -115,8 +128,10 @@ Get contest winners:
 
 *Update record into table using record ID*
 
-* @param array $data - data to insert
-* @return int - Last inserted ID
+* @param array $data
+* @param int $pkID Record ID
+
+* @return bool MySQL query result
 
 ## Data types fields
 
