@@ -23,13 +23,13 @@ Additional ModelContests and ModelCompetitors has some specific methods related 
 Let's look into some examples:
 
 Get 10 top voted contest entries:
-`
+``
 $winners_query = ModelCompetitors::query()
   ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
   ->set_sort_by_type( 'popular' )
   ->limit( 10 )
   ->find();
-`
+``
 
 Get contest winners:
 `
