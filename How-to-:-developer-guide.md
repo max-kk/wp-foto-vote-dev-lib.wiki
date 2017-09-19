@@ -23,31 +23,31 @@ Additional ModelContests and ModelCompetitors has some specific methods related 
 Let's look into some examples:
 
 Get 10 top voted contest entries:
-``
-$winners_query = ModelCompetitors::query()
-  ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
-  ->set_sort_by_type( 'popular' )
-  ->limit( 10 )
-  ->find();
-``
+    `
+    $winners_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
+      ->set_sort_by_type( 'popular' )
+      ->limit( 10 )
+      ->find();
+    `
 
 Get contest winners:
-`
-$winners_query = ModelCompetitors::query()
-  ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
-  ->where_custom('place', 'IS NOT NULL')
-  ->limit( get_option('fotov-leaders-count', 3) )
-  ->sort_by('place', 'ASC')
-  ->find();
-`
+    `
+    $winners_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
+      ->where_custom('place', 'IS NOT NULL')
+      ->limit( get_option('fotov-leaders-count', 3) )
+      ->sort_by('place', 'ASC')
+      ->find();
+    `
 
 Get one competitor by ID:
 
-`
-$competitor = ModelCompetitors::query()->findByPK( 1 );
-`
+    `
+    $competitor = ModelCompetitors::query()->findByPK( 1 );
+    `
 or
-`
-$competitor = new FV_Competitor( 1, true );   // second param "true" means that we try to get Cached version, if it was fetched before
-`
+    `
+    $competitor = new FV_Competitor( 1, true );   // second param "true" means that we try to get Cached version, if it was fetched before
+    `
 
