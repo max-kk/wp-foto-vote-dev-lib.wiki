@@ -5,26 +5,25 @@ Handles generic competitor data and some database interaction.
 
 ## Table of Contents
 
-* [FV_Competitor](#markdown-header-fv_competitor)
-    * [__construct](#markdown-header-__construct)
-    * [__get](#markdown-header-__get)
-    * [getHeadingForTpl](#markdown-header-getheadingfortpl)
-    * [getDescForTpl](#markdown-header-getdescfortpl)
-    * [getSingleViewLink](#markdown-header-getsingleviewlink)
-    * [getAdminLink](#markdown-header-getadminlink)
-    * [getContest](#markdown-header-getcontest)
-    * [getVotes](#markdown-header-getvotes)
-    * [getAuthorName](#markdown-header-getauthorname)
-    * [getAuthorLink](#markdown-header-getauthorlink)
-    * [getImageUrl](#markdown-header-getimageurl)
-    * [getImageArr](#markdown-header-getimagearr)
-    * [getThumbArr](#markdown-header-getthumbarr)
-    * [getThumbUrl](#markdown-header-getthumburl)
-    * [getPlaceCaption](#markdown-header-getplacecaption)
-    * [getAuthorEmail](#markdown-header-getauthoremail)
-    * [delete](#markdown-header-delete)
-    * [rotateImage](#markdown-header-rotateimage)
-    * [approve](#markdown-header-approve)
+* [FV_Competitor](#fv_competitor)
+    * [__construct](#__construct)
+    * [getHeadingForTpl](#getheadingfortpl)
+    * [getDescForTpl](#getdescfortpl)
+    * [getSingleViewLink](#getsingleviewlink)
+    * [getAdminLink](#getadminlink)
+    * [getContest](#getcontest)
+    * [getVotes](#getvotes)
+    * [getAuthorName](#getauthorname)
+    * [getAuthorLink](#getauthorlink)
+    * [getImageUrl](#getimageurl)
+    * [getImageArr](#getimagearr)
+    * [getThumbArr](#getthumbarr)
+    * [getThumbUrl](#getthumburl)
+    * [getPlaceCaption](#getplacecaption)
+    * [getAuthorEmail](#getauthoremail)
+    * [delete](#delete)
+    * [rotateImage](#rotateimage)
+    * [approve](#approve)
 
 
 ## FV_Competitor
@@ -57,30 +56,6 @@ FV_Competitor::__construct( integer|object $object, boolean $from_cache = false,
 | `$from_cache` | **boolean** |  |
 | `$get_meta` | **boolean** | Preload meta |
 | `$meta_data` | **boolean or array** | Used by ModelCompetitors::find when prefetch Meta |
-
-
-
-
----
-
-### __get
-
-Magic __get method for get contest params
-
-```php
-FV_Competitor::__get( string $key ): mixed
-```
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$key` | **string** | Key name. |
-
-
 
 
 ---
