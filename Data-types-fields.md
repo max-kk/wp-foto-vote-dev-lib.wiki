@@ -62,6 +62,9 @@
 ## Examples
 
 Echo Contest caption
+
 `echo $contest->name;`
+
 Echo Contest ID
+
 `echo $contest->id;`
