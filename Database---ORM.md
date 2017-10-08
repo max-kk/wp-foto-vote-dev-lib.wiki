@@ -72,17 +72,18 @@ Get contest winners:
 Get contest 1st place winner:
 
 ```php
-    $winners_query = ModelCompetitors::query()
+    $winner_query = ModelCompetitors::query()
       ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
       ->where_custom('place', 'IS NOT NULL')
       ->limit( 1 )
       ->sort_by('place', 'ASC')
       ->findRow();
 ```
+
 Get contest 2th place winner:
 
 ```php
-    $winners_query = ModelCompetitors::query()
+    $winner2_query = ModelCompetitors::query()
       ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
       ->limit( 1 )
       ->offset( 1 )
@@ -90,6 +91,21 @@ Get contest 2th place winner:
       ->findRow();
 ```
 
+Get contest entries count:
+
+```php
+    $count_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id) )
+      ->find( true );
+```
+
+Get contest entries count ( on moderation ):
+
+```php
+    $count_moderation_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_MODERATION) )
+      ->find( true );
+```
 
 ## ORM Table of Contents
 
