@@ -69,6 +69,75 @@ Get contest winners:
       ->find();
 ```
     
+Get contest 1st place winner:
+
+```php
+    $winners_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
+      ->where_custom('place', 'IS NOT NULL')
+      ->limit( 1 )
+      ->sort_by('place', 'ASC')
+      ->findRow();
+```
+Get contest 2th place winner:
+
+```php
+    $winners_query = ModelCompetitors::query()
+      ->where_all( array('contest_id'=> $contest->id, 'status'=> ST_PUBLISHED) )
+      ->limit( 1 )
+      ->offset( 1 )
+      ->sort_by('place', 'ASC')
+      ->findRow();
+```
+
+
+## ORM Table of Contents
+
+* Query execute methods 
+    * [findRow](#markdown-header-findrow_1)
+    * [find](#markdown-header-find_1)
+    * [findVar](#markdown-header-findvar_1)
+    * [findByPK](#markdown-header-findbypk_1)
+    * [delete](#markdown-header-delete_3)
+    * [insert](#markdown-header-insert_1)
+    * [update](#markdown-header-update_1)
+    * [updateByPK](#markdown-header-updatebypk_1)
+    * [updateOrInsert](#markdown-header-updateorinsert_1)
+    * [total_count](#markdown-header-total_count_1)
+
+* Query bild methods
+    * [resetParam](#markdown-header-resetparam_1)
+    * [set_searchable_fields](#markdown-header-set_searchable_fields_1)
+    * [set_primary_key](#markdown-header-set_primary_key_1)
+    * [what_field](#markdown-header-what_field_1)
+    * [what_fields](#markdown-header-what_fields_1)
+    * [limit](#markdown-header-limit_1)
+    * [offset](#markdown-header-offset_1)
+    * [sort_by](#markdown-header-sort_by_1)
+    * [order](#markdown-header-order_1)
+    * [group_by](#markdown-header-group_by_1)
+    * [where](#markdown-header-where_1)
+    * [where_custom](#markdown-header-where_custom_1)
+    * [where_custom_sql](#markdown-header-where_custom_sql_1)
+    * [where_not](#markdown-header-where_not_1)
+    * [where_null](#markdown-header-where_null_1)
+    * [where_not_null](#markdown-header-where_not_null_1)
+    * [where_like](#markdown-header-where_like_1)
+    * [where_not_like](#markdown-header-where_not_like_1)
+    * [where_lt](#markdown-header-where_lt_1)
+    * [where_lte](#markdown-header-where_lte_1)
+    * [where_gt](#markdown-header-where_gt_1)
+    * [where_gte](#markdown-header-where_gte_1)
+    * [where_in](#markdown-header-where_in_1)
+    * [where_not_in](#markdown-header-where_not_in_1)
+    * [where_any](#markdown-header-where_any_1)
+    * [where_all](#markdown-header-where_all_1)
+    * [where_later](#markdown-header-where_later_1)
+    * [where_early](#markdown-header-where_early_1)
+    * [search](#markdown-header-search_1)
+    * [leftJoin](#markdown-header-leftjoin_1)
+    * [join](#markdown-header-join_1)
+    
 ## ORM executable methods (that returns results from database)
 
 Progressively build up a query to get results using an easy to understand
