@@ -1,7 +1,48 @@
 Wrraper class with helper methods.
+
 Handles generic competitor data and some database interaction.
 
-## Table of Contents
+## Examples
+
+[[List of available fields can be found here >>|Objects-fields]]
+
+**Get competitor Instance**
+
+Get competitor with using ORM by ID:
+
+```php
+    $competitor = ModelCompetitors::query()->findByPK( 1 );
+```
+    
+or use FV_Competitor class
+
+```php
+    // second param "true" means that we try to get Cached version, if it was fetched before
+    $competitor = new FV_Competitor( 1, true );   
+```
+
+**Get data**
+
+```php    
+    echo $competitor->getVotes();   
+    echo $competitor->name;   
+    echo $competitor->description; 
+```
+
+**Update data**
+
+```php    
+    $competitor->name = "New entry PUBLISHED";   
+    $competitor->status = FV_Competitor::PUBLISHED;   
+    $competitor->save();    
+```
+
+**Delete**
+
+```php    
+    $competitor->delete();    
+```
+## Methods
 
 * [FV_Competitor](#fv_competitor)
     * [__construct](#__construct)
@@ -20,23 +61,11 @@ Handles generic competitor data and some database interaction.
     * [getPlaceCaption](#getplacecaption)
     * [getAuthorEmail](#getauthoremail)
     * [delete](#delete)
-    * [rotateImage](#rotateimage)
     * [approve](#approve)
-
-
-## FV_Competitor
-
-Class FV_Competitor
-
-
-
-* Full name: \FV_Competitor
-* Parent class: 
-* This class implements: \FV_Competitor_ABS
+    * [save](#save)
 
 
 ### __construct
-
 
 ```php
 __construct( integer|object $object, boolean $from_cache = false, boolean $get_meta = false, boolean|array $meta_data = false ): \FV_Competitor
@@ -512,31 +541,24 @@ $competitor->approve( true );
 | `$admin_comment` | **string** | Text comment, that admin can add while approving photo on Moderation page |
 
 
-
-
 ---
 
-### rotateImage
+### save
 
-Rotate image and thumbnails
+Save changes to database
 
 **Usage:**
 
 ```php
-->rotateImage( integer $angle,  $detailed_res ): array|boolean
+->save(): boolean
 ```
 
+**Example:**
 
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$angle` | **integer** |  |
-| `$detailed_res` | **** |  |
-
-
-
+```php
+$competitor->name = "Test 00";
+$competitor->description .= " updated";
+$competitor->save();
+```
 
 ---> This document was automatically generated from source code comments on 2017-10-08 using [phpDocumentor](http://www.phpdoc.org/) and [cvuorinen/phpdoc-markdown-public](https://github.com/cvuorinen/phpdoc-markdown-public)
