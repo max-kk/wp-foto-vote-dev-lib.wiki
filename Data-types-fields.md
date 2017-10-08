@@ -63,8 +63,12 @@
 
 Echo Contest caption
 
-`echo $contest->name;`
+```php
+echo $contest->name;
+```
 
 Echo Contest ID
 
-`echo $contest->id;`
+```php
+echo $contest->id;
+```
