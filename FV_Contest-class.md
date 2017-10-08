@@ -7,9 +7,9 @@ Handles generic Contest data and some database interaction.
 
 [[List of available fields can be found here >>|Objects-fields]]
 
-**Get competitor Instance**
+**Get contest Instance**
 
-Get competitor with using ORM by ID:
+Get contest with using ORM by ID:
 
 ```php
     $contest= ModelContest::query()->findByPK( 1 );
