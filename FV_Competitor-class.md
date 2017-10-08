@@ -1,4 +1,4 @@
-Wrraper class with helper methods.
+Wrapper class with helper methods.
 
 Handles generic competitor data and some database interaction.
 
