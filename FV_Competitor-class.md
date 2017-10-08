@@ -13,6 +13,18 @@ Get competitor with using ORM by ID:
 ```php
     $competitor = ModelCompetitors::query()->findByPK( 1 );
 ```
+
+Get competitors with using ORM:
+
+```php
+    $competitors = ModelCompetitors::query()
+    ->where( 'contest_id', 2 )
+    ->find();
+
+    foreach($competitors as $competitor) {
+      // use $competitor
+    }
+```
     
 or use FV_Competitor class
 
