@@ -38,9 +38,8 @@ Class FV_Competitor
 ### __construct
 
 
-
 ```php
-FV_Competitor::__construct( integer|object $object, boolean $from_cache = false, boolean $get_meta = false, boolean|array $meta_data = false ): \FV_Competitor
+__construct( integer|object $object, boolean $from_cache = false, boolean $get_meta = false, boolean|array $meta_data = false ): \FV_Competitor
 ```
 
 
@@ -56,17 +55,30 @@ FV_Competitor::__construct( integer|object $object, boolean $from_cache = false,
 | `$meta_data` | **boolean or array** | Used by ModelCompetitors::find when prefetch Meta |
 
 
+
+
 ---
 
 ### getHeadingForTpl
 
+Used in template files (single_item.php, list_item.php, etc)
+for retrieve photo Heading with using template from settings
 
+**FILTER** :: apply_filters('fv/public/competitor/get_tpl_heading', $HEADING, $type, $this)
+
+**Usage:**
 
 ```php
-FV_Competitor::getHeadingForTpl( string $type = 'list', null|object $contest = null ): string
+->getHeadingForTpl( string $type = 'list', null|object $contest = null ): string
 ```
 
+**Example:**
 
+```php
+echo $competitor->getHeadingForTpl('list');
+// or
+echo $competitor->getHeadingForTpl('single');
+```
 
 
 **Parameters:**
@@ -83,20 +95,31 @@ FV_Competitor::getHeadingForTpl( string $type = 'list', null|object $contest = n
 
 ### getDescForTpl
 
+Used in template files (single_item.php, list_item.php, etc)
+for retrieve photo Description with using template from settings
 
+**FILTER** :: apply_filters('fv/public/competitor/get_tpl_heading', $HEADING, $type, $this)
+
+**Usage:**
 
 ```php
-FV_Competitor::getDescForTpl( string $type = 'list' ): string
+->getDescForTpl( string $type = 'list' ): string
 ```
 
+**Example:**
 
+```php
+echo $competitor->getDescForTpl('list');
+// or
+echo $competitor->getDescForTpl('single');
+```
 
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `$type` | **string** | 'list' or 'single' or 'winner' |
+| `$type` | **string** | 'list' or 'single' or 'winner'* |
 
 
 
@@ -107,11 +130,17 @@ FV_Competitor::getDescForTpl( string $type = 'list' ): string
 
 Return link to competitor page
 
+**Usage:**
+
 ```php
-FV_Competitor::getSingleViewLink(  ): string
+->getSingleViewLink(  ): string
 ```
 
+**Example:**
 
+```php
+<a href="<?php echo esc_url($competitor->getSingleViewLink()); ?>">view</a>
+```
 
 
 
@@ -127,8 +156,10 @@ URL http://test.com/contest_photo/123/
 
 Return link to Admin page
 
+**Usage:**
+
 ```php
-FV_Competitor::getAdminLink(  ): string
+->getAdminLink(  ): string
 ```
 
 
@@ -147,8 +178,10 @@ URL /wp-admin/admin.php?page=fv&show=competitors&contest=1&order=DESC&orderby=id
 
 
 
+**Usage:**
+
 ```php
-FV_Competitor::getContest( boolean $cached = true ): \FV_Contest
+->getContest( boolean $cached = true ): \FV_Contest
 ```
 
 
@@ -167,13 +200,21 @@ FV_Competitor::getContest( boolean $cached = true ): \FV_Contest
 
 ### getVotes
 
+Get competitor Votes count (or rating)
 
+**Usage:**
 
 ```php
-FV_Competitor::getVotes( object|boolean $contest = false, string|boolean $contest_voting_type = false,  $rating_format = false ): string
+->getVotes( object|boolean $contest = false, string|boolean $contest_voting_type = false, string|boolean $rating_format = false ): string
 ```
 
+**Example:**
 
+```php
+echo $competitor->getVotes();
+// or
+echo $competitor->getVotes( $contest );
+```
 
 
 **Parameters:**
@@ -182,7 +223,7 @@ FV_Competitor::getVotes( object|boolean $contest = false, string|boolean $contes
 |-----------|------|-------------|
 | `$contest` | **object or boolean** |  |
 | `$contest_voting_type` | **string or boolean** |  |
-| `$rating_format` | **** |  |
+| `$rating_format` | **string or boolean** | 'rate' or 'total_count' or 'only_numbers' |
 
 
 
@@ -191,10 +232,12 @@ FV_Competitor::getVotes( object|boolean $contest = false, string|boolean $contes
 
 ### getAuthorName
 
+Get uploader user name (if uploaded by registered user)
 
+**Usage:**
 
 ```php
-FV_Competitor::getAuthorName(  ): string
+->getAuthorName(  ): string
 ```
 
 
@@ -209,8 +252,10 @@ FV_Competitor::getAuthorName(  ): string
 
 
 
+**Usage:**
+
 ```php
-FV_Competitor::getAuthorLink(  ): string
+->getAuthorLink(  ): string
 ```
 
 
@@ -221,15 +266,47 @@ FV_Competitor::getAuthorLink(  ): string
 
 ---
 
-### getImageUrl
+### getAuthorAvatarHtml
 
 
+
+**Usage:**
 
 ```php
-FV_Competitor::getImageUrl(  ): string
+->getAuthorAvatarHtml( integer $size = 50 ): string
 ```
 
 
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$size` | **integer** |  |
+
+
+
+
+---
+
+### getImageUrl
+
+Get src of competitor original image
+
+**Usage:**
+
+```php
+->getImageUrl(  ): string
+```
+
+**Example:**
+
+```php
+echo $competitor->getImageUrl();
+// or
+<img src="<?php echo esc_url($competitor->getImageUrl()); ?>" atl="<?php echo esc_attr($competitor->name); ?>"/>
+```
 
 
 
@@ -239,10 +316,12 @@ FV_Competitor::getImageUrl(  ): string
 
 ### getImageArr
 
+Do not used
 
+**Usage:**
 
 ```php
-FV_Competitor::getImageArr(  ): string
+->getImageArr(  ): string
 ```
 
 
@@ -255,13 +334,22 @@ FV_Competitor::getImageArr(  ): string
 
 ### getThumbArr
 
+Return thumbnail SRC array, similar to wp_get_attachment_image_src()
 
+**Usage:**
 
 ```php
-FV_Competitor::getThumbArr( boolean|array $thumb_size = array() ): array
+->getThumbArr( boolean|array $thumb_size = array() ): array
 ```
 
+**Example:**
 
+```php
+$thumb = $competitor->getThumbArr();
+printf('<img src="%s" width="%d" height="%d" atl="%s"/>', esc_url($thumb[0]), esc_attr($thumb[1]), esc_url(esc_attr[2]), esc_attr($competitor->name));
+// or
+printf('<img src="%s" width="%d" height="%d" atl="%s"/>', esc_url($thumb[0]), esc_attr($thumb[1]), esc_url(esc_attr[2]), esc_attr($competitor->getHeadingForTpl()));
+```
 
 
 **Parameters:**
@@ -282,13 +370,26 @@ FV_Competitor::getThumbArr( boolean|array $thumb_size = array() ): array
 
 ### getThumbUrl
 
+Return thumbnail SRC url, similar to wp_get_attachment_image_src()
 
+**Usage:**
 
 ```php
-FV_Competitor::getThumbUrl( boolean|array $thumb_size = false ): array
+->getThumbUrl( boolean|array $thumb_size = false ): array
 ```
 
+**Example:**
 
+```php
+printf('<img src="%s" width="200" atl="%s"/>', esc_url($competitor->getThumbUrl()), esc_attr($competitor->name));
+// or
+printf('<img src="%s" atl="%s"/>', esc_url($competitor->getThumbUrl()), esc_attr($competitor->name));
+// or get with custom size
+printf('<img src="%s" atl="%s" width="250"/>',
+ esc_url($competitor->getThumbUrl(array('width'=>250, 'height'=>0, 'crop'=>0, 'size_name'=>'fv_250w'))),
+ esc_attr($competitor->name)
+);
+```
 
 
 **Parameters:**
@@ -309,10 +410,13 @@ FV_Competitor::getThumbUrl( boolean|array $thumb_size = false ): array
 
 ### getPlaceCaption
 
+Get translated winner place cation
+Example: "1 place"
 
+**Usage:**
 
 ```php
-FV_Competitor::getPlaceCaption( integer|string $place = '' ): string
+->getPlaceCaption( integer|string $place = '' ): string
 ```
 
 
@@ -333,8 +437,10 @@ FV_Competitor::getPlaceCaption( integer|string $place = '' ): string
 
 
 
+**Usage:**
+
 ```php
-FV_Competitor::getAuthorEmail( boolean $force = false ): string
+->getAuthorEmail( boolean $force = false ): string
 ```
 
 
@@ -357,10 +463,12 @@ Email
 
 ### delete
 
+Delete competitor from database
 
+**Usage:**
 
 ```php
-FV_Competitor::delete( boolean $send_notify = true, string $admin_comment = '' ): boolean
+->delete( boolean $send_notify = true, string $admin_comment = '' ): boolean
 ```
 
 
@@ -371,7 +479,37 @@ FV_Competitor::delete( boolean $send_notify = true, string $admin_comment = '' )
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `$send_notify` | **boolean** | Do we need call mail notify? (set False if mass delete with Contest) |
-| `$admin_comment` | **string** |  |
+| `$admin_comment` | **string** | Text comment, that admin can add while approving photo on Moderation page |
+
+
+
+
+---
+
+### approve
+
+Set competitor status "Published" from "On Moderation"
+Also send email to user, if $send_notify is True
+
+**Usage:**
+
+```php
+->approve( boolean $send_notify = true, string $admin_comment = '' ): boolean
+```
+
+**Example:**
+
+```php
+$competitor->approve( true );
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `$send_notify` | **boolean** | Do we need call mail notify? |
+| `$admin_comment` | **string** | Text comment, that admin can add while approving photo on Moderation page |
 
 
 
@@ -382,8 +520,10 @@ FV_Competitor::delete( boolean $send_notify = true, string $admin_comment = '' )
 
 Rotate image and thumbnails
 
+**Usage:**
+
 ```php
-FV_Competitor::rotateImage( integer $angle,  $detailed_res ): array|boolean
+->rotateImage( integer $angle,  $detailed_res ): array|boolean
 ```
 
 
@@ -399,29 +539,4 @@ FV_Competitor::rotateImage( integer $angle,  $detailed_res ): array|boolean
 
 
 
----
-
-### approve
-
-
-
-```php
-FV_Competitor::approve( boolean $send_notify = true, string $admin_comment = '' ): boolean
-```
-
-
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `$send_notify` | **boolean** | Do we need call mail notify? |
-| `$admin_comment` | **string** |  |
-
-
-
-
-
---------
-> This document was automatically generated from source code comments on 2017-09-26 using [phpDocumentor](http://www.phpdoc.org/) and [cvuorinen/phpdoc-markdown-public](https://github.com/cvuorinen/phpdoc-markdown-public)
+---> This document was automatically generated from source code comments on 2017-10-08 using [phpDocumentor](http://www.phpdoc.org/) and [cvuorinen/phpdoc-markdown-public](https://github.com/cvuorinen/phpdoc-markdown-public)
