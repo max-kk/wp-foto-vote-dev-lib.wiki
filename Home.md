@@ -1,3 +1,8 @@
-Welcome to the wp-foto-vote-dev-lib wiki!
+Developers HOW TO guide.
 
-Look at right menu links.
+* [Templates / Skins customizing](https://wp-vote.net/doc/skins-and-templates/)
+* [[Working with Database data in plugin (get contests, competitors)|Database---ORM]]
+* [[Manipulate with single competitor|FV_Competitor-class]]
+* [[Manipulate with single contest|FV_Contest-class]]
+* [[Manipulate with competitor|contest meta|Working-with-meta-fields]]
+* [[List of competitor|contest object fields|Objects-fields]]
