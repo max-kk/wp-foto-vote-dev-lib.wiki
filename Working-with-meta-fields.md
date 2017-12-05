@@ -44,6 +44,17 @@ if ( $meta_row = $competitor->meta()->get_row('url') ) {
 }
 ```
 
+Insert Comeptitor Meta:
+
+```php
+ModelMeta::q()->insert( array(
+    'contest_id'    => 1, // YOUR ID
+    'contestant_id' => 234, // YOUR ID
+    'meta_key'      => 'user_name', // YOUR KEY
+    'custom'        => 1,
+    'value'         => 'Test' // YOUR VALUE
+) );                   
+```
 
 ## Meta methods
 
