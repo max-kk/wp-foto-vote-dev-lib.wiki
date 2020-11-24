@@ -47,6 +47,10 @@ if ( $meta_row = $competitor->meta()->get_row('url') ) {
 Insert Comeptitor Meta:
 
 ```php
+$competitor->meta()->create('user_name', 'MAX');
+
+// OR //
+
 ModelMeta::q()->insert( array(
     'contest_id'    => 1, // YOUR ID
     'contestant_id' => 234, // YOUR ID
